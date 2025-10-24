@@ -14,7 +14,16 @@ logger = logging.getLogger(__name__)
 
 # Initialize Flask app
 app = Flask(__name__)
-CORS(app)
+
+# Configure CORS to allow requests from the frontend domain
+cors = CORS(app, resources={
+    r"/*": {
+        "origins": ["https://auracare.web.app", "http://localhost:3000"],
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization"],
+        "supports_credentials": True
+    }
+})
 
 # Load Environment Variables
 load_dotenv()
